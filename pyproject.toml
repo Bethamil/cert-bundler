@@ -1,0 +1,9 @@
+[project]
+name = "cert-bundler"
+version = "0.1.0"
+description = "Script to bundle certificates using cert-chain-resolver"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "cert-chain-resolver",
+]
