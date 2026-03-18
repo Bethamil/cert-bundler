@@ -41,6 +41,16 @@ You can also run it directly with Python:
 python main.py /path/to/your/certificates/
 ```
 
+### Appending a Root Certificate
+
+Some clients require the full chain including the root certificate. Use `--root-cert` to append a root CA certificate to every bundle:
+
+```bash
+uv run main.py /path/to/your/certificates/ --root-cert /path/to/root-ca.pem
+```
+
+The root certificate is appended after the resolved chain, resulting in a complete leaf → intermediates → root bundle.
+
 ### Example
 
 Given a directory structure:
@@ -72,8 +82,9 @@ certificates/
 
 1. **Scans directory**: Finds all `.pem` and `.crt` files in the specified folder
 2. **Resolves chains**: Uses `cert-chain-resolver` to resolve the complete certificate chain for each certificate
-3. **Saves bundles**: Creates a `bundles/` subdirectory and saves bundled certificates with `.bundle.pem` or `.bundle.crt` extension (matching the original file extension)
-4. **Skips existing**: Automatically skips files that already have `.bundle.pem` or `.bundle.crt` in their name
+3. **Appends root** *(optional)*: If `--root-cert` is provided, appends the root certificate to each bundle
+4. **Saves bundles**: Creates a `bundles/` subdirectory and saves bundled certificates with `.bundle.pem` or `.bundle.crt` extension (matching the original file extension)
+5. **Skips existing**: Automatically skips files that already have `.bundle.pem` or `.bundle.crt` in their name
 
 ## Command Reference
 
@@ -83,6 +94,9 @@ uv run main.py <folder-path>
 
 # Process current directory
 uv run main.py
+
+# Append a root certificate to every bundle
+uv run main.py <folder-path> --root-cert <root-cert-file>
 
 # Show help
 uv run main.py --help
